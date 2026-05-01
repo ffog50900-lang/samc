@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        /* CSS: ตกแต่งหน้าตา */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        /* หัวใจที่จะร่วงลงมา */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* รูปภาพตรงกลาง */
+        .main-img {
+            width: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- คุณสามารถเปลี่ยน URL รูปภาพใน src ได้ตามต้องการ -->
+        <img src="im/SAM.jpg" alt="Love" class="main-img">
+        <h1>รักนะตัวเธอ! ❤️</h1>
+        <p>ดีใจที่มีคุณอยู่ข้างๆ ในทุกๆ วันนะ</p>
+    </div>
+
+    <script>
+        // JS: สร้างหัวใจให้หล่นลงมาเรื่อยๆ (ตลอดเวลา)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // สามารถเปลี่ยนเป็นรูปภาพขนาดเล็กหรือ Emoji อื่นได้
+
+            // สุ่มตำแหน่งเริ่มต้น
+            heart.style.left = Math.random() * 100 + "vw";
+
+            // สุ่มขนาด
+            const size = Math.random() * 20 + 10 + "px";
+            heart.style.fontSize = size;
+
+            // สุ่มความเร็วในการตก (3-7 วินาที)
+            const duration = Math.random() * 4 + 3 + "s";
+            heart.style.animationDuration = duration;
+
+            // สุ่มความโปร่งแสง
+            heart.style.opacity = Math.random();
+
+            document.body.appendChild(heart);
+
+            // ลบหัวใจเมื่อตกจบ เพื่อไม่ให้หนักเบราว์เซอร์
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // สร้างหัวใจใหม่ทุกๆ 300 มิลลิวินาที (ยิ่งน้อย ยิ่งเยอะ)
+        setInterval(createHeart, 300);
+    </script>
+</body>
+
+</html>
